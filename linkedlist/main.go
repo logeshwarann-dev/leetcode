@@ -56,9 +56,32 @@ func main() {
 		log.Println(err)
 	}
 	newLinkList.Print()
-	newLinkList.DeleteFromStart()
+	// newLinkList.DeleteFromStart()
 	newLinkList.Print()
 	fmt.Println("Size of LinkedList:", newLinkList.size)
+	newLinkList.head = reverseBetween(newLinkList.head, 2, 4)
+	newLinkList.Print()
+
+}
+
+func reverse(head *Node) *Node {
+	if head == nil {
+		return nil
+	}
+	var prev, next *Node
+	curr := head
+	for curr.next != nil {
+		prev = curr.next
+		curr.next = next
+
+		next = curr
+		curr = prev
+	}
+	if curr.next == nil {
+		curr.next = next
+	}
+
+	return curr
 
 }
 

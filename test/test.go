@@ -1,5 +1,11 @@
 package main
 
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
+
 type Stack struct {
 	Score []string
 }
@@ -21,4 +27,37 @@ func (this *Stack) Pop() string {
 
 func (this *Stack) Peek() string {
 	return this.Score[len(this.Score)-1]
+}
+
+type Solution struct{}
+
+func (s *Solution) Encode(strs []string) string {
+	delimiter := "|=|"
+	encoded := ""
+	for _, val := range strs {
+		if val == "" {
+			val = delimiter
+		}
+		if encoded == "" {
+			encoded = val
+			continue
+		}
+		encoded = fmt.Sprintf("%s%s%s", encoded, delimiter, val)
+	}
+	fmt.Println("Encoded: ", encoded)
+	return encoded
+}
+
+func (s *Solution) Decode(encoded string) []string {
+	delimiter := "|=|"
+	decoded := strings.Split(encoded, delimiter)
+	fmt.Println("Decoded: ", decoded)
+	return decoded
+}
+
+func mergeArr(nums1 []int, m int, nums2 []int, n int) {
+	for i := range n {
+		nums1[m+i] = nums2[i]
+	}
+	slices.Sort(nums1)
 }

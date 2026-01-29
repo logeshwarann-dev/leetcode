@@ -1,15 +1,17 @@
 package main
 
-import (
-	"fmt"
-	"sync"
-)
+import "fmt"
 
-// func main() {
+func main() {
+	fmt.Println(1 % 2)
 
-// 	// strs := []string{"act", "pots", "tops", "cat", "stop", "hat"}
-// 	// fmt.Println(GroupAnagrams(strs))
-// }
+	// str := "string123s"
+	// for index, val := range str {
+	// 	fmt.Println(string(val), " ", string(str[index:]))
+	// }
+	// strs := []string{"act", "pots", "tops", "cat", "stop", "hat"}
+	// fmt.Println(GroupAnagrams(strs))
+}
 
 // func GroupAnagrams(input []string) [][]string {
 
@@ -40,6 +42,7 @@ import (
 // 	return res
 // }
 
+/*
 var EvenNumCount, OddNumCount int
 
 func main() {
@@ -80,3 +83,5 @@ func checkNum(numsChan <-chan int, wg *sync.WaitGroup, mu *sync.Mutex) {
 	}
 
 }
+
+*/

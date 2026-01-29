@@ -1,35 +1,45 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 func main() {
 
-	inputArr := []string{"This", "is", "LeetCode", "1345", "&(*@^#S)"}
-	singleStr := encode(inputArr)
-	fmt.Println("Encoded: ", singleStr)
-	fmt.Println("Decoded: ", decode(singleStr))
+	solution := Solution{}
+	input := []string{"act", "pots", "tops", "cat", "stop", "hat", "", ""}
+	fmt.Println("Input: ", input)
+	encoded := solution.Encode(input)
+	output := solution.Decode(encoded)
+	fmt.Println("Output: ", output)
 }
 
-func encode(input []string) string {
-	separationKey := "|"
-	encodedStr := ""
-	for _, eachStr := range input {
-		encodedStr = fmt.Sprintf("%v%v%v", encodedStr, eachStr, separationKey)
+type Solution struct{}
+
+func (s *Solution) Encode(strs []string) string {
+	delimiter := "|=|"
+	encoded := ""
+	if len(strs) == 0 {
+		return "emptyInput"
 	}
-	return encodedStr
-}
-
-func decode(encodedStr string) []string {
-	decodedArr := []string{}
-	separationKey := "|"
-	eachStr := ""
-	for _, eachChar := range encodedStr {
-		if string(eachChar) == separationKey {
-			decodedArr = append(decodedArr, eachStr)
-			eachStr = ""
-		} else {
-			eachStr = fmt.Sprintf("%v%v", eachStr, string(eachChar))
+	for index, val := range strs {
+		if encoded == "" && index == 0 {
+			encoded = val
+			continue
 		}
+		encoded = fmt.Sprintf("%s%s%s", encoded, delimiter, val)
 	}
-	return decodedArr
+	fmt.Println("Encoded: ", encoded)
+	return encoded
+}
+
+func (s *Solution) Decode(encoded string) []string {
+	if encoded == "emptyInput" {
+		return []string{}
+	}
+	delimiter := "|=|"
+	decoded := strings.Split(encoded, delimiter)
+	fmt.Println("Decoded: ", decoded)
+	return decoded
 }
